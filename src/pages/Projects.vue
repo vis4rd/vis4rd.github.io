@@ -6,14 +6,59 @@
 <template>
     <div class="projects">
         <ProjectTab>
-            <template #title>My own website</template>
-            <template #date>2023 - now</template>
+            <template #title>gif2slack</template>
+            <template #date>2026</template>
+            <template #href>
+                <a href="https://github.com/vis4rd/gif2slack" target="_blank"
+                    >https://github.com/vis4rd/gif2slack</a
+                >
+            </template>
+            <template #languages>Vue3, Typescript</template>
+            <template #libraries>(vibe coded)</template>
+            <template #content>
+                <Transition name="fade-in-image" mode="out-in">
+                    <Suspense>
+                        <template #fallback>
+                            <p>Loading image...</p>
+                        </template>
+                        <AsyncImage src="/assets/gif2slack.png" />
+                    </Suspense>
+                </Transition>
+            </template>
+        </ProjectTab>
+
+        <ProjectTab>
+            <template #title>Homelab</template>
+            <template #date>2026 - now</template>
+            <template #href>
+                <a href="https://github.com/vis4rd/homelab" target="_blank"
+                    >https://github.com/vis4rd/homelab</a
+                >
+            </template>
+            <template #languages>Dockefiles</template>
+            <template #libraries>Reverse Proxy, local DNS</template>
+            <template #content>
+                <Transition name="fade-in-image" mode="out-in">
+                    <Suspense>
+                        <template #fallback>
+                            <p>Loading image...</p>
+                        </template>
+                        <AsyncImage
+                            src="https://global.discourse-cdn.com/eveonline/original/3X/6/3/63db795497646f2b913665554a383ae50621fed7.jpeg" />
+                    </Suspense>
+                </Transition>
+            </template>
+        </ProjectTab>
+
+        <ProjectTab>
+            <template #title>This website</template>
+            <template #date>2023</template>
             <template #href>
                 <a href="https://github.com/vis4rd/vis4rd.github.io" target="_blank"
                     >https://github.com/vis4rd/vis4rd.github.io</a
                 >
             </template>
-            <template #languages>Vue 3</template>
+            <template #languages>Vue3</template>
             <template #libraries>Vite, Google Fonts, Iconify</template>
             <template #content>
                 <Transition name="fade-in-image" mode="out-in">
