@@ -10,12 +10,11 @@
             <h1 class="header_with_normal_font">Hi, I'm visard!</h1>
 
             <p>
-                I work as a C++ Software Engineer and somewhat know my way around OpenGL, web
-                development and blockchain. Outside of technical stuff I play football, learn piano
-                and read sci-fi books.
+                I somewhat know my way around OpenGL, web development and blockchain. Outside of
+                technical stuff I play football, swim and tinker with my homelab.
             </p>
 
-            <p>Here I share my projects and blog posts. Enjoy!</p>
+            <p>Here I share my projects and (one day) blog posts. Enjoy!</p>
         </div>
     </SectionWrapper>
 </template>
