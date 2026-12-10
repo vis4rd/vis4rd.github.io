@@ -3,10 +3,7 @@
 # UTILS
 
 function get_repo_root_path() {
-    local repository_root_path=$(git rev-parse --show-toplevel)
-    repository_root_path="${repository_root_path,,}" # convert path to lowercase
-    repository_root_path=$(echo "/$repository_root_path" | sed 's/://') # replace C:/ with /c/ on windows
-    echo "$repository_root_path"
+    git rev-parse --show-toplevel
 }
 
 # CHECKS
