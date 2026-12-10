@@ -21,7 +21,7 @@
                     title="My Linked-In profile" />
                 <IconLinkTile
                     icon="fluent:mail-16-regular"
-                    href="mailto:aleksander.kluczka@gmail.com"
+                    href="mailto:aleksanderkluczka@proton.me"
                     title="Send me an e-mail" />
             </template>
         </TileBar>
