@@ -12,11 +12,9 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@lucide/vue": "^1.91.0",
         "@vueuse/core": "^15.1.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
-        "cn": "^0.5.2",
         "gray-matter": "^4.0.3",
         "katex": "^0.16.22",
         "markdown-it-abbr": "^2.0.0",
