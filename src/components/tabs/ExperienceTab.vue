@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="description">
-                    <slot name="description">Job description</slot>
+                    <slot name="description"></slot>
                 </div>
             </div>
         </div>
@@ -80,7 +80,8 @@
 
     .short {
         /* border: solid 1px red; */
-        width: 40%;
+        width: fit-content;
+        min-width: 40%;
     }
 
     .description {

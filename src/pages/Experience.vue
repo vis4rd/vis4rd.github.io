@@ -11,10 +11,8 @@
             <template #job_title>Software Engineer </template>
             <template #date> 2026.12 - present </template>
             <!-- <template #languages> </template> -->
-            <template #tools> TBD </template>
-            <template #description>
-                <p>TBD</p>
-            </template>
+            <!-- <template #tools> TBD </template> -->
+            <!-- <template #description> </template> -->
         </ExperienceTab>
         <ExperienceTab>
             <template #company>
@@ -24,9 +22,7 @@
             <template #date> 2023.07 - 2026.11 </template>
             <template #languages> C++20, Python 3.14, TTCN3 </template>
             <template #tools> CMake, Git, Jira, Gerrit, GitLab, GDB, Docker </template>
-            <template #description>
-                <p>TBD</p>
-            </template>
+            <!-- <template #description> </template> -->
         </ExperienceTab>
         <ExperienceTab>
             <template #company>
@@ -36,9 +32,7 @@
             <template #date> 2022.04 - 2023.06 </template>
             <template #languages> C++17, Python 3.11, TTCN3 </template>
             <template #tools> CMake, Git, Jira, Gerrit, GitLab, GDB, Docker </template>
-            <template #description>
-                <p>TBD</p>
-            </template>
+            <!-- <template #description> </template> -->
         </ExperienceTab>
         <ExperienceTab>
             <template #company>
