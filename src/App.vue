@@ -4,36 +4,17 @@
 </script>
 
 <template>
-    <header>
-        <NavigationBarSection />
-    </header>
+    <div class="flex w-full max-w-[1000px] flex-col">
+        <header class="flex w-full justify-center">
+            <NavigationBarSection />
+        </header>
 
-    <main>
-        <router-view />
-    </main>
+        <main class="flex w-full justify-center">
+            <router-view />
+        </main>
 
-    <footer>
-        <FooterSection />
-    </footer>
+        <footer class="flex w-full justify-center pb-4">
+            <FooterSection />
+        </footer>
+    </div>
 </template>
-
-<style scoped>
-    header {
-        display: flex;
-        place-content: center;
-        width: 100%;
-    }
-
-    main,
-    footer {
-        display: flex;
-        place-content: center;
-        box-sizing: border-box;
-
-        width: 100%;
-    }
-
-    footer {
-        padding-bottom: 1rem;
-    }
-</style>

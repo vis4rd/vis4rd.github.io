@@ -1,61 +1,47 @@
 <script setup lang="ts">
-    import IconLinkTile from "@/components/IconLinkTile.vue";
+    import { Icon } from "@iconify/vue";
     import AboutMeSection from "@/components/sections/AboutMeSection.vue";
-    import TileWrapper from "@/components/base/TileWrapper.vue";
-    import TileBar from "@/components/TileBar.vue";
+    import { Button } from "@/components/ui/button";
+    import { Card } from "@/components/ui/card";
+
+    const socials = [
+        {
+            icon: "tabler:brand-github",
+            href: "https://github.com/vis4rd",
+            title: "My GitHub profile",
+        },
+        {
+            icon: "tabler:brand-linkedin",
+            href: "https://www.linkedin.com/in/aleksander-kluczka/?locale=en_US",
+            title: "My Linked-In profile",
+        },
+        {
+            icon: "tabler:mail",
+            href: "mailto:aleksanderkluczka@proton.me",
+            title: "Send me an e-mail",
+        },
+    ];
 </script>
 
+<!-- Icon search: https://icon-sets.iconify.design/tabler/ -->
+
 <template>
-    <div class="home">
+    <div class="flex w-full flex-col items-center">
         <AboutMeSection />
-        <TileBar>
-            <template #left>
-                <TileWrapper class="socials_label"> My socials: </TileWrapper>
-                <IconLinkTile
-                    icon="fluent:branch-fork-24-regular"
-                    href="https://github.com/vis4rd"
-                    title="My GitHub profile" />
-                <IconLinkTile
-                    icon="fluent:people-16-regular"
-                    href="https://www.linkedin.com/in/aleksander-kluczka/?locale=en_US"
-                    title="My Linked-In profile" />
-                <IconLinkTile
-                    icon="fluent:mail-16-regular"
-                    href="mailto:aleksanderkluczka@proton.me"
-                    title="Send me an e-mail" />
-            </template>
-        </TileBar>
+        <div class="my-1 flex w-full gap-2">
+            <Card class="my-0 w-auto px-2">My socials:</Card>
+            <Button
+                v-for="social in socials"
+                :key="social.href"
+                as="a"
+                variant="outline"
+                size="icon"
+                class="size-[45px]"
+                :href="social.href"
+                :title="social.title"
+                target="_blank">
+                <Icon :icon="social.icon" class="size-6" />
+            </Button>
+        </div>
     </div>
 </template>
-
-<style scoped>
-    .home {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        width: 100%;
-        height: 100%;
-
-        margin: 0;
-        padding: 0;
-    }
-
-    .socials {
-        flex-direction: row;
-        gap: 0.5rem;
-
-        padding: 0;
-
-        outline: none;
-    }
-
-    .socials > * {
-        margin-block: 0;
-        height: 100%;
-    }
-
-    .socials_label {
-        padding-inline: 0.5rem;
-    }
-</style>

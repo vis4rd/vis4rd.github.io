@@ -1,60 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
 @import "./color_theme.css";
 
-:root {
-    height: 100%;
+/* Keep the existing `data-theme` attribute mechanism (set in index.html and ThemeToggleTile). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+    --font-sans: "Baloo 2", Montserrat, Roboto, sans-serif;
 }
 
-body {
-    width: 100%;
-    height: 100%;
-    margin: 0px;
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
 
-    color: var(--color-text);
-    background: var(--color-bg);
-    transition:
-        color var(--time-transition),
-        background-color var(--time-transition);
-    line-height: 1.5;
-    font-family: var(--font-text);
-    font-size: var(--size-text);
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    --color-heading: var(--heading);
+    --color-code: var(--code);
+    --color-mark: var(--mark);
+    --color-mark-bg: var(--mark-bg);
+    --color-blockquote: var(--blockquote);
+    --color-link: var(--link);
+    --color-link-hover: var(--link-hover);
+    --color-link-disabled: var(--link-disabled);
+    --color-link-active: var(--link-active);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
 }
 
-#app {
-    display: flex;
-    flex-direction: column;
-    place-items: center;
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
 
-    min-width: 320px;
-    width: 90%;
+    :root {
+        height: 100%;
+    }
 
-    height: 100%;
-    margin: auto;
-    padding: 0;
-    padding-left: calc(100vw - 100%); /* Prevent slight horizontal shift when y-scrollabr appears */
-}
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
 
-a {
-    text-decoration: none;
-    color: var(--color-a);
-    transition: var(--time-transition);
-}
+        color: var(--foreground);
+        background: var(--background);
+        transition:
+            color var(--time-transition),
+            background-color var(--time-transition);
+        line-height: 1.5;
+        font-family: var(--font-sans);
+        font-size: 18px;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 
-h1,
-h2,
-h3 {
-    color: var(--color-h1);
-}
+    #app {
+        display: flex;
+        flex-direction: column;
+        place-items: center;
 
-mark {
-    color: var(--color-mark);
-    background-color: var(--color-mark-bg);
-}
+        min-width: 320px;
+        width: 90%;
 
-@media (hover: hover) {
-    a:hover {
-        color: var(--color-a-hover);
+        height: 100%;
+        margin: auto;
+        padding: 0;
+        padding-left: calc(
+            100vw - 100%
+        ); /* Prevent slight horizontal shift when y-scrollbar appears */
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--link);
+        transition: var(--time-transition);
+    }
+
+    @media (hover: hover) {
+        a:hover {
+            color: var(--link-hover);
+        }
+    }
+
+    mark {
+        color: var(--mark);
+        background-color: var(--mark-bg);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    /* Restore browser-default typography removed by Tailwind preflight */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--heading);
+        font-weight: bold;
+    }
+    h1 {
+        font-size: 2em;
+        margin-block: 0.67em;
+    }
+    h2 {
+        font-size: 1.5em;
+        margin-block: 0.83em;
+    }
+    h3 {
+        font-size: 1.17em;
+        margin-block: 1em;
+    }
+    h4 {
+        margin-block: 1.33em;
+    }
+    h5 {
+        font-size: 0.83em;
+        margin-block: 1.67em;
+    }
+    h6 {
+        font-size: 0.67em;
+        margin-block: 2.33em;
+    }
+
+    p,
+    pre,
+    blockquote,
+    dl {
+        margin-block: 1em;
+    }
+    blockquote {
+        margin-inline: 40px;
+    }
+
+    ul,
+    ol {
+        margin-block: 1em;
+        padding-left: 40px;
+    }
+    ul {
+        list-style-type: disc;
+    }
+    ol {
+        list-style-type: decimal;
+    }
+    ul ul,
+    ol ul {
+        list-style-type: circle;
+    }
+    ul ul ul,
+    ol ul ul {
+        list-style-type: square;
+    }
+    li ul,
+    li ol {
+        margin-block: 0;
+    }
+
+    hr {
+        margin-block: 0.5em;
+    }
+
+    img,
+    video {
+        display: inline;
     }
 }

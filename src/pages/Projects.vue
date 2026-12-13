@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import ProjectTab from "@/components/tabs/ProjectTab.vue";
-    import AsyncImage from "@/components/AsyncImage.vue";
+    import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 </script>
 
 <template>
-    <div class="projects">
+    <div class="flex w-full flex-col items-center">
         <ProjectTab>
             <template #title>gif2slack</template>
             <template #date>2026</template>
@@ -16,14 +16,14 @@
             <template #languages>Vue3, Typescript</template>
             <template #libraries>(vibe coded)</template>
             <template #content>
-                <Transition name="fade-in-image" mode="out-in">
-                    <Suspense>
-                        <template #fallback>
-                            <p>Loading image...</p>
-                        </template>
-                        <AsyncImage src="/assets/gif2slack.png" />
-                    </Suspense>
-                </Transition>
+                <Avatar class="h-40 w-full rounded-none rounded-r-lg">
+                    <AvatarImage
+                        class="animate-in object-cover duration-300 fade-in"
+                        src="/assets/gif2slack.png" />
+                    <AvatarFallback class="rounded-none bg-transparent"
+                        >Loading image...</AvatarFallback
+                    >
+                </Avatar>
             </template>
         </ProjectTab>
 
@@ -38,15 +38,14 @@
             <template #languages>Dockefiles</template>
             <template #libraries>Reverse Proxy, local DNS</template>
             <template #content>
-                <Transition name="fade-in-image" mode="out-in">
-                    <Suspense>
-                        <template #fallback>
-                            <p>Loading image...</p>
-                        </template>
-                        <AsyncImage
-                            src="https://global.discourse-cdn.com/eveonline/original/3X/6/3/63db795497646f2b913665554a383ae50621fed7.jpeg" />
-                    </Suspense>
-                </Transition>
+                <Avatar class="h-40 w-full rounded-none rounded-r-lg">
+                    <AvatarImage
+                        class="animate-in object-cover duration-300 fade-in"
+                        src="https://global.discourse-cdn.com/eveonline/original/3X/6/3/63db795497646f2b913665554a383ae50621fed7.jpeg" />
+                    <AvatarFallback class="rounded-none bg-transparent"
+                        >Loading image...</AvatarFallback
+                    >
+                </Avatar>
             </template>
         </ProjectTab>
 
@@ -59,16 +58,16 @@
                 >
             </template>
             <template #languages>Vue3</template>
-            <template #libraries>Vite, Google Fonts, Iconify</template>
+            <template #libraries>Vite, Tailwind, shadcn-vue, Google Fonts, Iconify</template>
             <template #content>
-                <Transition name="fade-in-image" mode="out-in">
-                    <Suspense>
-                        <template #fallback>
-                            <p>Loading image...</p>
-                        </template>
-                        <AsyncImage src="/assets/visard.png" />
-                    </Suspense>
-                </Transition>
+                <Avatar class="h-40 w-full rounded-none rounded-r-lg">
+                    <AvatarImage
+                        class="animate-in object-cover duration-300 fade-in"
+                        src="/assets/visard.png" />
+                    <AvatarFallback class="rounded-none bg-transparent"
+                        >Loading image...</AvatarFallback
+                    >
+                </Avatar>
             </template>
         </ProjectTab>
 
@@ -100,14 +99,14 @@
             <template #languages>C++, GLSL, CMake</template>
             <template #libraries>OpenGL, GLFW, ImGui, EnTT</template>
             <template #content>
-                <Transition name="fade-in-image" mode="out-in">
-                    <Suspense>
-                        <template #fallback>
-                            <p>Loading image...</p>
-                        </template>
-                        <AsyncImage src="/assets/monoshot.png" />
-                    </Suspense>
-                </Transition>
+                <Avatar class="h-40 w-full rounded-none rounded-r-lg">
+                    <AvatarImage
+                        class="animate-in object-cover duration-300 fade-in"
+                        src="/assets/monoshot.png" />
+                    <AvatarFallback class="rounded-none bg-transparent"
+                        >Loading image...</AvatarFallback
+                    >
+                </Avatar>
             </template>
         </ProjectTab>
 
@@ -124,42 +123,15 @@
             <template #languages>12+ programming languages</template>
             <template #libraries>20+ libraries and frameworks</template>
             <template #content>
-                <Transition name="fade-in-image" mode="out-in">
-                    <Suspense>
-                        <template #fallback>
-                            <p>Loading image...</p>
-                        </template>
-                        <AsyncImage src="/assets/agh-ust.jpg" />
-                    </Suspense>
-                </Transition>
+                <Avatar class="h-40 w-full rounded-none rounded-r-lg">
+                    <AvatarImage
+                        class="animate-in object-cover duration-300 fade-in"
+                        src="/assets/agh-ust.jpg" />
+                    <AvatarFallback class="rounded-none bg-transparent"
+                        >Loading image...</AvatarFallback
+                    >
+                </Avatar>
             </template>
         </ProjectTab>
     </div>
 </template>
-
-<style scoped>
-    .projects {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        width: 100%;
-        height: 100%;
-
-        margin: 0;
-        padding: 0;
-    }
-
-    .fade-in-image-enter-active,
-    .fade-in-image-leave-active {
-        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .fade-in-image-enter-from,
-    .fade-in-image-leave-to {
-        opacity: 0;
-    }
-    .fade-in-image-enter-to,
-    .fade-in-image-leave-from {
-        opacity: 1;
-    }
-</style>

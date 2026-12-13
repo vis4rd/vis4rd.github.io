@@ -1,51 +1,27 @@
 <script setup lang="ts">
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
+    import { Card } from "@/components/ui/card";
+    import { Separator } from "@/components/ui/separator";
 </script>
 
 <template>
-    <SectionWrapper>
+    <Card class="px-8">
         <div>
             <h1>Page not found (404).</h1>
 
-            <hr />
-            <div class="ohno-img">
+            <Separator class="my-2" />
+            <div class="flex flex-col items-center">
                 <img
+                    class="m-4 border-2 border-dotted p-[3px] text-center text-[0.85rem]"
                     src="/assets/ohno-anyway.jpg"
                     alt="Even loading images does not work :(. Here should be 'Oh no! Anyway' image."
                     width="300" />
             </div>
-            <hr />
+            <Separator class="my-2" />
 
             <p>
                 The page you are looking for does not exist. However, you might find something by
                 searching through the <router-link to="/">home page</router-link>.
             </p>
         </div>
-    </SectionWrapper>
+    </Card>
 </template>
-
-<style scoped>
-    .ohno-img {
-        display: flex;
-        flex-direction: column;
-        place-items: center;
-        padding: 0;
-    }
-    img {
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-        place-items: center;
-        place-content: center;
-
-        font-size: 0.85rem;
-
-        margin: 1rem;
-
-        border-style: dotted;
-        border-color: var(--color-element-border);
-        border-width: 2px;
-
-        padding: 3px;
-    }
-</style>

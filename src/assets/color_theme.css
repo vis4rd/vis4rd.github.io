@@ -1,79 +1,73 @@
-@layer theme {
-    :root {
-        /* non-color variables */
-        --time-transition: 0.15s;
-        --width-section-border: 1px;
-        --width-element-border: 1px;
+/* Semantic theme variables (shadcn-vue naming + project-specific extras). */
+/* They are exposed to Tailwind in main.css via `@theme inline`. */
 
-        --font-text: "Baloo 2", Montserrat, Roboto, sans-serif;
-        --font-heading: var(--font-text);
-        --font-h1: var(--font-heading);
-        --font-h2: var(--font-heading);
-        --font-h3: var(--font-heading);
+:root {
+    /* non-color variables */
+    --time-transition: 0.15s;
+    --radius: 6px;
+}
 
-        --size-text: 18px;
+/* light theme (default) */
+:root,
+:root[data-theme="light"] {
+    --background: rgb(255, 255, 255);
+    --foreground: rgb(5, 31, 48);
 
-        --radius-border: 6px;
-    }
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+    --popover: var(--background);
+    --popover-foreground: var(--foreground);
 
-    /* semantic color variables for this project */
-    /* light theme (default) */
-    :root,
-    :root[data-theme="light"] {
-        --color-bg: rgb(255, 255, 255);
-        --color-element-bg: rgb(206, 198, 180);
-        --color-element-bg-hover: rgb(230, 225, 215);
-        --color-blockquote-bg: rgb(14, 62, 97, 0.15);
+    --primary: rgb(14, 62, 97);
+    --primary-foreground: var(--background);
+    --secondary: rgb(206, 198, 180);
+    --secondary-foreground: var(--foreground);
+    --muted: rgb(206, 198, 180);
+    --muted-foreground: rgb(145, 145, 145);
+    --accent: rgb(230, 225, 215);
+    --accent-foreground: rgb(14, 62, 97);
+    --destructive: rgb(231, 160, 160);
 
-        --color-section-border: rgb(9, 42, 65);
-        --color-section-border-hover: rgb(13, 59, 92);
+    --border: rgb(9, 42, 65);
+    --input: var(--border);
+    --ring: rgb(13, 59, 92);
 
-        --color-element-border: var(--color-section-border);
-        --color-element-border-hover: var(--color-section-border-hover);
+    /* project-specific */
+    --heading: rgb(14, 62, 97);
+    --code: rgb(14, 62, 97);
+    --mark: rgb(0, 0, 0);
+    --mark-bg: rgb(134, 201, 221);
+    --blockquote: rgba(14, 62, 97, 0.15);
 
-        --color-text: rgb(5, 31, 48);
-        --color-heading: rgb(14, 62, 97);
-        --color-h1: var(--color-heading);
-        --color-h2: var(--color-heading);
-        --color-h3: var(--color-heading);
-        --color-mark: rgb(0, 0, 0);
-        --color-mark-bg: rgb(134, 201, 221);
-        --color-code: rgb(14, 62, 97);
+    --link: rgb(57, 141, 167);
+    --link-hover: rgb(91, 182, 209);
+    --link-disabled: rgb(145, 145, 145);
+    --link-active: rgb(14, 37, 44);
+}
 
-        --color-a: rgb(57, 141, 167);
-        --color-a-hover: rgb(91, 182, 209);
-        --color-a-disabled: rgb(145, 145, 145);
-        --color-a-active: rgb(14, 37, 44);
+/* dark theme (explicit selection) */
+:root[data-theme="dark"] {
+    --background: rgb(5, 31, 48);
+    --foreground: rgb(211, 211, 211);
 
-        --color-selected: rgb(231, 160, 160);
-    }
+    --primary: rgb(204, 189, 150);
+    --secondary: rgb(9, 42, 65);
+    --muted: rgb(9, 42, 65);
+    --muted-foreground: rgb(145, 145, 145);
+    --accent: rgb(14, 62, 97);
+    --accent-foreground: rgb(204, 189, 150);
 
-    /* dark theme (explicit selection) */
-    :root[data-theme="dark"] {
-        --color-bg: rgb(5, 31, 48);
-        --color-element-bg: rgb(9, 42, 65);
-        --color-element-bg-hover: rgb(14, 62, 97);
-        --color-blockquote-bg: rgba(255, 255, 255, 0.08);
+    --border: rgb(206, 198, 180);
+    --ring: rgb(230, 230, 230);
 
-        --color-section-border: rgb(206, 198, 180);
-        --color-section-border-hover: rgb(230, 230, 230);
+    --heading: rgb(204, 189, 150);
+    --code: rgb(204, 189, 150);
+    --mark: rgb(0, 0, 0);
+    --mark-bg: rgb(134, 201, 221);
+    --blockquote: rgba(255, 255, 255, 0.08);
 
-        --color-element-border: var(--color-section-border);
-        --color-element-border-hover: var(--color-section-border-hover);
-
-        --color-text: rgb(211, 211, 211);
-        --color-heading: rgb(204, 189, 150);
-        --color-h1: var(--color-heading);
-        --color-h2: var(--color-heading);
-        --color-h3: var(--color-heading);
-        --color-mark: rgb(0, 0, 0);
-        --color-mark-bg: rgb(134, 201, 221);
-
-        --color-a: rgb(134, 201, 221);
-        --color-a-hover: rgb(175, 236, 255);
-        --color-a-disabled: rgb(145, 145, 145);
-        --color-a-active: rgb(255, 255, 255);
-
-        --color-selected: rgb(231, 160, 160);
-    }
+    --link: rgb(134, 201, 221);
+    --link-hover: rgb(175, 236, 255);
+    --link-disabled: rgb(145, 145, 145);
+    --link-active: rgb(255, 255, 255);
 }

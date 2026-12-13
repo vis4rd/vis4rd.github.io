@@ -3,6 +3,7 @@ import { fileURLToPath, URL } from "node:url";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 import Vue from "@vitejs/plugin-vue";
+import TailwindCSS from "@tailwindcss/vite";
 
 import VueRouter from "unplugin-vue-router/vite";
 
@@ -43,6 +44,7 @@ export default defineConfig({
             include: [/\.vue$/, /\.md$/],
         }),
         nodePolyfills(),
+        TailwindCSS(),
         Markdown({
             wrapperComponent: "MarkdownWrapper",
             markdownItOptions: {

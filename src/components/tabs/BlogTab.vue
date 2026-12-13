@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
+    import { Card } from "@/components/ui/card";
     import matter from "gray-matter";
     import type { MarkdownFrontmatter } from "../../types/MarkdownFrontmatter.ts";
 
@@ -42,84 +42,22 @@
 </script>
 
 <template>
-    <SectionWrapper class="blog_tab_wrapper">
-        <router-link class="blog_tab" :to="props.source_file.slice(10, -3)">
-            <img class="thumbnail" :src="blog_frontmatter.thumbnail" />
-            <div class="details">
-                <div class="titles">
+    <Card class="p-0">
+        <router-link
+            class="flex w-full flex-col items-center text-base [&_h1,&_h2,&_h3]:m-0"
+            :to="props.source_file.slice(10, -3)">
+            <img
+                class="max-h-[200px] w-full rounded-t-lg border-b object-cover"
+                :src="blog_frontmatter.thumbnail" />
+            <div class="flex w-full justify-between">
+                <div class="px-8 pt-2 pb-4">
                     <h1>{{ blog_frontmatter.title }}</h1>
                     <h3>{{ blog_frontmatter.subtitle }}</h3>
                 </div>
-                <div class="date_published">
+                <div class="self-stretch px-8 pt-2 pb-4">
                     <h2>{{ blog_frontmatter.date }}</h2>
                 </div>
             </div>
         </router-link>
-    </SectionWrapper>
+    </Card>
 </template>
-
-<style scoped>
-    .blog_tab_wrapper {
-        padding: 0;
-    }
-
-    .blog_tab {
-        display: flex;
-        flex-direction: column;
-        place-items: center;
-        box-sizing: border-box;
-
-        width: 100%;
-        height: min-content;
-        font-size: calc(var(--size-text) - 2px);
-    }
-
-    .blog_tab > * {
-        width: 100%;
-    }
-
-    .thumbnail {
-        box-sizing: border-box;
-        display: flex;
-
-        place-items: center;
-        place-content: center;
-
-        border-bottom-style: solid;
-        border-bottom-width: var(--width-section-border);
-        border-bottom-color: var(--color-section-border);
-        border-top-right-radius: 6px;
-        border-top-left-radius: 6px;
-
-        width: 100%;
-        max-height: 200px;
-
-        object-fit: cover;
-    }
-
-    .details {
-        display: flex;
-        justify-content: space-between;
-        padding: 0;
-        margin: 0;
-    }
-
-    .details > .titles,
-    .date_published {
-        padding-top: 0.5rem;
-        padding-bottom: 1rem;
-        padding-left: 2rem;
-        padding-right: 2rem;
-    }
-
-    .date_published {
-        align-self: stretch;
-    }
-
-    h1,
-    h2,
-    h3 {
-        margin: 0;
-        padding: 0;
-    }
-</style>

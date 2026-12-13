@@ -1,94 +1,36 @@
 <script setup lang="ts">
     import IconInfo from "@/components/IconInfo.vue";
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
+    import { Card, CardContent, CardTitle } from "@/components/ui/card";
 </script>
 
 <template>
-    <SectionWrapper class="project_tab_wrapper">
-        <div class="project">
-            <div class="info">
-                <h1 class="no-overflow">
-                    <slot name="title">Title</slot>
-                </h1>
-                <IconInfo icon="fluent:calendar-16-regular">
-                    <slot name="date">Date</slot>
-                </IconInfo>
-                <IconInfo icon="fluent:cloud-link-16-regular">
-                    <slot name="href">Link to repository</slot>
-                </IconInfo>
-                <IconInfo icon="fluent:code-block-16-regular">
-                    <slot name="languages">Languages</slot>
-                </IconInfo>
-                <IconInfo icon="fluent:toolbox-16-regular">
-                    <slot name="libraries">Libraries</slot>
-                </IconInfo>
-            </div>
-            <div class="content">
-                <slot name="content"></slot>
-            </div>
+    <Card class="flex-row p-0 text-base">
+        <div class="w-full flex-[0.5] overflow-x-hidden py-2 pl-8">
+            <CardTitle class="m-0 truncate text-[2em] leading-normal font-bold text-heading">
+                <slot name="title">Title</slot>
+            </CardTitle>
+            <IconInfo icon="tabler:calendar">
+                <slot name="date">Date</slot>
+            </IconInfo>
+            <IconInfo icon="tabler:link">
+                <slot name="href">Link to repository</slot>
+            </IconInfo>
+            <IconInfo icon="tabler:code">
+                <slot name="languages">Languages</slot>
+            </IconInfo>
+            <IconInfo icon="tabler:tools">
+                <slot name="libraries">Libraries</slot>
+            </IconInfo>
         </div>
-    </SectionWrapper>
+        <CardContent class="content flex w-full flex-[0.5] items-center justify-center px-0">
+            <slot name="content"></slot>
+        </CardContent>
+    </Card>
 </template>
 
 <style scoped>
-    .project_tab_wrapper {
-        padding: 0 !important;
-    }
-
-    .project {
-        display: flex;
-        place-items: center;
-        box-sizing: border-box;
-
-        width: 100%;
-        height: min-content;
-        font-size: calc(var(--size-text) - 2px);
-    }
-
-    .project > * {
-        width: 100%;
-    }
-
-    .info {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-        padding-left: 2rem;
-
-        flex: 0.5;
-        overflow-x: hidden;
-    }
-
-    .no-overflow {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        text-wrap-mode: nowrap;
-    }
-
-    h1,
-    h2,
-    h3 {
-        margin: 0;
-        padding: 0;
-    }
-
-    .content {
-        box-sizing: border-box;
-        display: flex;
-
-        flex: 0.5;
-
-        place-items: center;
-        place-content: center;
-    }
-
-    .content:has(img) {
-        border-top-right-radius: var(--radius-border);
-        border-bottom-right-radius: var(--radius-border);
-    }
-
-    .content:not(:has(img)) {
-        height: 100%;
-
+    /* Text-only content (no image avatar) */
+    .content:not(:has([data-slot="avatar"])) {
         text-align: justify;
         text-justify: distribute;
 
@@ -96,19 +38,8 @@
         padding-left: 1rem;
     }
 
-    :slotted(img) {
-        border-top-right-radius: var(--radius-border);
-        border-bottom-right-radius: var(--radius-border);
-
-        width: 100%;
-        /* TODO: Fix the hardcoded height here. Parent should take height of the info child and adjust content height to it. */
-        height: 160px;
-
-        object-fit: cover;
-    }
-
     @media (max-width: 960px) {
-        .content:not(:has(img)) {
+        .content:not(:has([data-slot="avatar"])) {
             text-justify: auto;
         }
     }

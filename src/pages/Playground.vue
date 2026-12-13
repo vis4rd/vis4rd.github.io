@@ -1,10 +1,11 @@
 <script setup lang="ts">
-    import IconLinkTile from "@/components/IconLinkTile.vue";
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
+    import { Icon } from "@iconify/vue";
+    import { Button } from "@/components/ui/button";
+    import { Card } from "@/components/ui/card";
 </script>
 
 <template>
-    <SectionWrapper>
+    <Card class="px-8">
         <h1>Playground :)</h1>
         Header part Main part
         <mark>Marked text</mark>
@@ -18,8 +19,8 @@
         <kbd>Keyboard key</kbd>
         <dialog>Oof</dialog>
         <aside>Aside content</aside>
-        <IconLinkTile icon="fa-home">icon yeah</IconLinkTile>
-    </SectionWrapper>
+        <Button variant="outline" size="icon" class="size-auto p-2">
+            <Icon icon="tabler:home" class="size-6" />
+        </Button>
+    </Card>
 </template>
-
-<style scoped></style>

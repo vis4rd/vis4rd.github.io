@@ -3,7 +3,6 @@
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="stylesheet" href="/src/assets/main.css" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +15,11 @@
         <script>
             // Set theme ASAP to avoid flash and let CSS rely on [data-theme]
             (function () {
-                const THEME_MODE_KEY = "themeMode"; // "system" | "light" | "dark"
+                const THEME_MODE_KEY = "themeMode"; // "auto" | "light" | "dark"
 
                 function apply(mode) {
-                    if (mode === "system") {
+                    if (mode !== "light" && mode !== "dark") {
+                        // "auto" (useColorMode), legacy "system" or anything unknown
                         var prefersDark =
                             window.matchMedia &&
                             window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -29,7 +29,7 @@
                     document.documentElement.setAttribute("data-theme", mode);
                 }
 
-                var mode = "system";
+                var mode = "auto";
                 try {
                     const stored = localStorage.getItem(THEME_MODE_KEY);
                     if (stored !== null) {

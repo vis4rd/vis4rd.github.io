@@ -1,13 +1,23 @@
 <script setup lang="ts">
-    import ProfilePicture from "@/components/ProfilePicture.vue";
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
+    import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+    import { Card } from "@/components/ui/card";
 </script>
 
 <template>
-    <SectionWrapper class="about_me_tab_wrapper">
-        <ProfilePicture src="https://avatars.githubusercontent.com/u/67486508?v=4" size="200" />
-        <div class="about_me">
-            <h1 class="header_with_normal_font">Hi, I'm visard!</h1>
+    <Card class="flex-row gap-8 border-0 p-0">
+        <Avatar
+            class="box-content size-[200px] rounded-lg border-2 border-l border-dotted p-[3px] [border-bottom-style:solid] [border-left-style:solid]"
+            title="This is my profile picture!">
+            <AvatarImage
+                src="https://avatars.githubusercontent.com/u/67486508?v=4"
+                alt="Where is my profile pic? >:(" />
+            <AvatarFallback class="rounded-none bg-transparent text-center text-[0.85rem]">
+                Loading profile picture...
+            </AvatarFallback>
+        </Avatar>
+        <div
+            class="w-3/5 self-center py-2 [&>p]:my-[0.7rem] [&>p]:text-justify [&>p:last-child]:mb-0">
+            <h1 class="m-0 inline text-[larger]">Hi, I'm visard!</h1>
 
             <p>
                 I somewhat know my way around OpenGL, web development and blockchain. Outside of
@@ -16,39 +26,5 @@
 
             <p>Here I share my projects and (one day) blog posts. Enjoy!</p>
         </div>
-    </SectionWrapper>
+    </Card>
 </template>
-
-<style scoped>
-    .about_me_tab_wrapper {
-        display: flex;
-        flex-direction: row;
-
-        gap: 2rem;
-
-        outline: none !important;
-        padding: 0 !important;
-    }
-
-    .about_me {
-        align-self: center;
-        width: 60%;
-
-        padding-block: 0.5rem;
-    }
-
-    .about_me > p {
-        margin-block: 0.7rem;
-        text-align: justify;
-    }
-
-    .about_me > p:last-child {
-        margin-bottom: 0;
-    }
-
-    .header_with_normal_font {
-        display: inline;
-        font-size: larger;
-        font-weight: bold;
-    }
-</style>

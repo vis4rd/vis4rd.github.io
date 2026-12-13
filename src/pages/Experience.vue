@@ -3,7 +3,8 @@
 </script>
 
 <template>
-    <div class="experience_list">
+    <div
+        class="flex w-full flex-col items-center [&_p]:m-0 [&_p]:p-0 [&_p]:pb-4 [&_p:last-child]:p-0">
         <ExperienceTab>
             <template #company>
                 <a href="https://www.splunk.com/" target="_blank">Splunk (by Cisco)</a>
@@ -53,26 +54,3 @@
         </ExperienceTab>
     </div>
 </template>
-
-<style scoped>
-    .experience_list {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        width: 100%;
-        height: 100%;
-
-        margin: 0;
-        padding: 0;
-    }
-
-    .experience_list p {
-        margin: 0;
-        padding: 0;
-        padding-bottom: 1rem;
-    }
-    .experience_list p:last-child {
-        padding: 0;
-    }
-</style>

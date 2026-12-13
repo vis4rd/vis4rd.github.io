@@ -1,51 +1,54 @@
 <script setup lang="ts">
-    import SectionWrapper from "@/components/base/SectionWrapper.vue";
-    import ToolsBar from "@/components/ToolsBar.vue";
-    import LinkContainer from "@/components/LinkContainer.vue";
+    import { Button } from "@/components/ui/button";
+    import { Card } from "@/components/ui/card";
     import "highlight.js/styles/github-dark.css";
     import type { MarkdownFrontmatter } from "../types/MarkdownFrontmatter";
 
     const props = defineProps<{
         frontmatter: MarkdownFrontmatter;
     }>();
+
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 </script>
 
 <template>
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css" />
-    <div class="markdown_wrapper">
-        <SectionWrapper>
-            <div class="markdown_frontmatter">
+    <div class="flex w-full flex-col items-center">
+        <Card class="px-8">
+            <div class="w-full">
                 <h1>{{ props.frontmatter.title }}</h1>
                 <h3>{{ props.frontmatter.date }}</h3>
             </div>
-        </SectionWrapper>
-        <SectionWrapper>
+        </Card>
+        <Card class="px-8">
             <slot></slot>
-        </SectionWrapper>
-        <ToolsBar>
-            <LinkContainer back_to_top title="Scroll to the top of this page.">
+        </Card>
+        <div
+            class="my-4 flex w-[70%] max-w-[960px] flex-row-reverse items-center justify-start gap-4">
+            <Button
+                variant="outline"
+                class="h-auto p-4 text-base font-normal text-link hover:bg-transparent hover:text-link-hover"
+                title="Scroll to the top of this page."
+                @click="backToTop">
                 Back to top
-            </LinkContainer>
-            <LinkContainer local href="/blog" title="Get back to all blog articles.">
-                Back to blog list
-            </LinkContainer>
-        </ToolsBar>
+            </Button>
+            <Button
+                as-child
+                variant="outline"
+                class="h-auto p-4 text-base font-normal text-link hover:bg-transparent hover:text-link-hover">
+                <router-link to="/blog" title="Get back to all blog articles.">
+                    Back to blog list
+                </router-link>
+            </Button>
+        </div>
     </div>
 </template>
 
 <style scoped>
-    .markdown_wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .markdown_frontmatter {
-        width: 100%;
-    }
-
     :slotted(.markdown-body) {
         width: 100%;
     }
@@ -76,13 +79,13 @@
 
         border-style: solid;
         border-width: 1px;
-        border-radius: var(--radius-border);
-        border-color: var(--color-element-border);
+        border-radius: var(--radius);
+        border-color: var(--border);
     }
 
     :slotted(code:not(.hljs)) {
         /* inline code */
-        color: var(--color-code);
+        color: var(--code);
         font-family: consolas, monospace;
     }
 
@@ -99,7 +102,7 @@
 
     /* HEADER LINKS */
     :slotted(.header_anchor) {
-        color: var(--color-header);
+        color: var(--heading);
     }
 
     :slotted(.header_anchor:hover) {
@@ -109,11 +112,12 @@
     :slotted(.header_anchor:hover::after) {
         content: " (#)";
         font-size: calc(max(0.4em, 0.8rem));
-        color: var(--color-a);
+        color: var(--link);
     }
 
     /* TABLES */
     :slotted(table) {
+        border-collapse: separate; /* preflight sets collapse, which breaks rounded corners */
         border-spacing: 0; /* remove space between cells (workaround for border-collapse) */
         text-align: center;
 
@@ -126,7 +130,7 @@
         /* header row cells */
         border-style: solid;
         border-width: 1px;
-        border-color: var(--color-element-border);
+        border-color: var(--border);
         border-bottom: none;
         padding: 10px;
     }
@@ -150,7 +154,7 @@
         /* regular row cells */
         border-style: solid;
         border-width: 1px;
-        border-color: var(--color-element-border);
+        border-color: var(--border);
         padding: 5px;
     }
 
@@ -176,17 +180,17 @@
 
     /* BLOCK QUOTES */
     :slotted(blockquote) {
-        border-radius: var(--radius-border);
+        border-radius: var(--radius);
 
         border-left-style: solid;
         border-left-width: 4px;
-        border-left-color: var(--color-element-border);
+        border-left-color: var(--border);
 
         padding: 0.5rem;
         margin: 0;
         margin-top: 0.4rem;
         margin-bottom: 0.4rem;
-        background-color: var(--color-blockquote-bg);
+        background-color: var(--blockquote);
     }
 
     :slotted(blockquote p) {
@@ -246,7 +250,7 @@
 
         border-style: solid;
         border-width: 1px;
-        border-color: var(--color-element-border);
+        border-color: var(--border);
         border-radius: 4px;
     }
 
@@ -259,8 +263,8 @@
 
         padding-top: 4px;
         content: "✔";
-        color: var(--color-bg);
-        border-color: var(--color-element-border);
-        background-color: var(--color-element-border);
+        color: var(--background);
+        border-color: var(--border);
+        background-color: var(--border);
     }
 </style>
