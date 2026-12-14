@@ -10,7 +10,7 @@
     const next = { auto: "dark", dark: "light", light: "auto" } as const;
     const modes = {
         auto: {
-            icon: "tabler:sun-moon",
+            icon: "tabler:device-desktop-spark",
             title: "Theme: System (follows OS). Click to switch to Dark",
         },
         dark: { icon: "tabler:sun", title: "Theme: Dark. Click to switch to Light" },
