@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { fileURLToPath, URL } from "node:url";
+import { execSync } from "node:child_process";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 import Vue from "@vitejs/plugin-vue";
@@ -28,6 +29,17 @@ import KateX from "katex";
 // @ts-ignore
 import { full as MarkdownItEmoji } from "markdown-it-emoji";
 
+// Short hash of the commit being built; shown in the footer and linked to GitHub.
+function gitCommitHash(): string {
+    try {
+        return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+            .toString()
+            .trim();
+    } catch {
+        return "";
+    }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
     resolve: {
@@ -36,6 +48,9 @@ export default defineConfig({
         },
     },
     base: "/",
+    define: {
+        __COMMIT_HASH__: JSON.stringify(gitCommitHash()),
+    },
     plugins: [
         VueRouter({
             extensions: [".vue", ".md"],
